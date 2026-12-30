@@ -49,6 +49,7 @@ export function server(clock = () => Date.now(), worker = false) {
     http = createServer(app),
     io = new Server(http, { serveClient: false, maxHttpBufferSize: 4096 })
   http.keepAliveTimeout = 30000
+  if (process.env.TRUST_LOCAL_PROXY === '1') app.set('trust proxy', 'loopback')
   app.use(
     helmet({
       contentSecurityPolicy: {
