@@ -1,0 +1,33 @@
+<!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FoxMarket · Sổ kiểm thử 0.4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff2db;color:#502715;font:16px/1.5 system-ui,sans-serif}main,header>div{width:min(1100px,92vw);margin:auto}header{background:linear-gradient(122deg,#7b1d21,#b93523);color:#fff6de;border-bottom:6px solid #e9b949}header>div{display:flex;gap:1rem;justify-content:space-between;align-items:center;padding:2rem 0}header img{max-width:30%}h1{font:700 clamp(42px,8vw,84px)/1.04 Georgia,serif;margin:12px 0;color:#ffda84}h2{font:700 clamp(26px,5vw,40px)/1.1 Georgia,serif;color:#872322;margin:42px 0 15px}b{font-size:14px;letter-spacing:1.3px}main{padding-bottom:5rem}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}button,a{color:inherit}button{font:inherit;border:1px solid #bd8253;padding:8px 16px;background:#fffbef;border-radius:30px;color:#6f331d;font-weight:700;cursor:pointer}button[aria-pressed=true]{background:#346044;color:white}article{display:grid;grid-template-columns:1fr 3fr;gap:18px;align-items:center}article img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 6px 24px #6d270f22}article a{display:block}small{display:block;font-weight:600;text-align:center;margin:12px 0}section{border-top:1px solid #dbb476;margin-top:36px}aside{background:#fffaf0;padding:1rem 1.5rem;border-left:5px solid #38664c;border-radius:6px}table{width:100%;border-collapse:collapse}td,th{text-align:right;border-bottom:1px solid #e0c8a3;padding:12px 2px}td:first-child,th:first-child{text-align:left}.bar{display:block;background:#38664c;height:7px;border-radius:9px;margin-top:4px}tr:last-child .bar{background:#a82d28}footer{padding-top:26px;display:flex;gap:20px;flex-wrap:wrap}@media(max-width:660px){article{grid-template-columns:1fr}article a:first-child{width:min(300px,88%);margin:auto}table{font-size:13px}header img{width:25%}header>div{padding:18px 0}}
+</style></head><body>
+<header><div><div><b>FOXMARKET &nbsp; / &nbsp; 0.4.0</b><h1>Phiên chợ Tết</h1><p>Hình ảnh bản chạy thử trên máy • Mùa Đinh Mùi</p></div><img src="../assets/images/z12.webp" alt="Cáo thương nhân mặc áo dài"></div></header>
+<main><h2>Dạo một vòng chợ</h2><p>Chọn khu vực để so sánh hai bố cục. Bấm vào ảnh để xem kích thước gốc. Ảnh chụp trong Chromium với giờ giao thừa giả lập và tài khoản thử.</p>
+<nav aria-label="Khu vực"></nav><article><a href="screens/04-giao-thua-390.png"><img src="screens/04-giao-thua-390.png" alt="Lịch hội trên di động"><small>390 × 819</small></a><a href="screens/04-giao-thua-1280.png"><img src="screens/04-giao-thua-1280.png" alt="Lịch hội trên máy tính"><small>1280 × 900</small></a></article>
+<section><h2>Khi nhiều người cùng vào hội</h2><p>Thời gian cho cả luồng của từng người chơi, tính bằng giây. Trong mỗi lượt, 80% tài khoản còn thực hiện thêm một yêu cầu nhận quà trước thao tác chính. Đây là lượt thứ hai trên máy phát triển, có lúc trùng công việc build.</p>
+<table><thead><tr><th>Tài khoản</th><th>Trung vị</th><th style="width:32%">P95</th><th>RAM Node</th><th>Lỗi</th></tr></thead><tbody>
+<tr><td>25</td><td>1.57 s</td><td>2.04 s<span class="bar" style="width:7.832848169143557%"></span></td><td>220 MiB</td><td>0</td></tr><tr><td>50</td><td>2.27 s</td><td>3.21 s<span class="bar" style="width:12.295081967213115%"></span></td><td>263 MiB</td><td>0</td></tr><tr><td>100</td><td>6.97 s</td><td>9.55 s<span class="bar" style="width:36.5711659261529%"></span></td><td>359 MiB</td><td>0</td></tr><tr><td>250</td><td>21.20 s</td><td>26.11 s<span class="bar" style="width:100%"></span></td><td>383 MiB</td><td>0</td></tr>
+</tbody></table>
+<p>Lượt trước có một lỗi mất kết nối tại 250 người. Trong phép đo tách riêng, k6 có 100 lượt đọc thành công ở 25 người dùng ảo. Xem phương pháp và các hạn chế trong báo cáo.</p>
+<aside><strong>Chưa xác nhận khả năng phục vụ 250 người thực.</strong> Hệ thống chạy cả API, trình tạo tải, Redis và MongoDB trên một máy. Các phép thử giao diện dùng màn hình mô phỏng.</aside></section>
+<footer><a href="REPORT_PHASE04.md">Báo cáo</a><a href="SEASONS.md">Luật mùa</a><a href="PROFILES.md">Chín kiểu chơi</a><a href="screens/04-ngang-390.png">Màn hình ngang</a><a href="PHASE03.html">Phố hội</a></footer>
+</main>
+<script>
+const nav=document.querySelector('nav')
+for(const [id,name] of Object.entries({'giao-thua':'Lịch hội',cho:'Bản đồ',sap:'Bày sạp',giap:'Con giáp',cay:'Cây điều ước'})){
+const b=document.createElement('button')
+b.textContent=name
+b.setAttribute('aria-pressed',String(id==='giao-thua'))
+b.onclick=()=>{
+ for(const item of nav.children)item.setAttribute('aria-pressed',String(item===b))
+ document.querySelectorAll('article img').forEach((img,i)=>{
+ const file='screens/04-'+id+'-'+(i?1280:390)+'.png'
+ img.src=file
+ img.closest('a').href=file
+ img.alt=name+(i?' trên máy tính':' trên di động')
+ })
+}
+nav.appendChild(b)
+}
+</script></body></html>

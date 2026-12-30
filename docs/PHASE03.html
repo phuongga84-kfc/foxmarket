@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoxMarket · Phố hội · 0.3.0</title>
+<style>
+*{box-sizing:border-box}
+:root{--forest:#124c40;--sand:#faf3db;--teal:#176454;--red:#a83821;--muted:#6b593c}
+body{margin:0;background:var(--sand);color:#342f26;font:16px/1.6 "Segoe UI",sans-serif}
+body:before{content:'';display:block;height:7px;background:repeating-linear-gradient(120deg,#992c21 0 16px,#ffcc68 16px 21px,#d6582c 21px 37px,#ffcc68 37px 42px)}
+main{width:min(1136px,94%);margin:auto;padding-bottom:60px}
+header,nav,.line,.hero,.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,.line{justify-content:space-between}
+header{padding:18px 0}
+.logo{font-size:24px;font-weight:900;color:var(--red);letter-spacing:-1px}
+.logo span{color:var(--forest)}
+a{color:var(--forest);font-weight:700;text-underline-offset:4px}
+.hero{padding:24px 40px;background:var(--forest);color:var(--sand);border-radius:24px;justify-content:space-between;box-shadow:0 5px #dbb276}
+.hero img{width:145px;filter:drop-shadow(0 7px 4px #0003)}
+.hero p{margin:6px 0;max-width:640px}
+h1,h2,h3{line-height:1.15;margin:12px 0}
+h1{font-size:clamp(35px,4vw,52px);letter-spacing:-1.5px}
+h2{font-size:26px;color:var(--forest)}
+h3{color:var(--red)}
+.eyebrow{color:#ffcf74;font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+section{margin:35px 0}
+button{font:inherit;font-weight:650;background:#fff9e8;border:1px solid #d3bc8a;border-radius:10px;padding:8px 13px;cursor:pointer;color:#453326}
+button:hover,button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,a:focus-visible{outline:3px solid #e97929;outline-offset:3px}
+.layout{display:grid;grid-template-columns:225px 1fr;gap:20px;margin-top:15px}
+nav{flex-direction:column;align-items:stretch;gap:4px}
+nav button{padding:6px 12px;text-align:left;border-color:transparent;background:transparent;font-size:15px}
+nav button:before{content:attr(data-num);font-size:12px;opacity:.75;padding-right:13px;font-variant-numeric:tabular-nums}
+figure{margin:0;min-width:0;border-radius:18px;overflow:hidden;background:#f2deb0;display:flex;flex-direction:column;justify-content:center}
+#photo{display:flex;align-items:center;justify-content:center;flex:1;padding:14px;background:radial-gradient(#fdf2c9 0%,#ecd4a3 90%)}
+#photo img{max-height:570px;max-width:100%;height:auto;object-fit:contain;border-radius:13px;box-shadow:0 4px 16px #63371e36}
+figcaption{background:#fffbef;padding:15px 20px;font-size:15px}
+figcaption b{color:var(--red)}
+.test{padding:20px;border-top:1px solid #ddc595;border-bottom:1px solid #ddc595;display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:16px;text-align:center}
+.test b{display:block;font-size:28px;color:var(--forest)}
+.test span,.sub{color:var(--muted)}
+.stats{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;margin-top:13px}
+.chart,.explain{background:#fffaf0;border:1px solid #e7d4ac;border-radius:18px;padding:20px}
+.bar{display:grid;grid-template-columns:45px 1fr 100px;margin:16px 0;align-items:center;font-variant-numeric:tabular-nums}
+.bar b{text-align:right}
+.bar i{border-radius:3px;background:#eedfbf;height:18px}
+.bar em{display:block;background:var(--teal);height:100%;border-radius:3px}
+.bar:last-child em{background:var(--red)}
+.sub,.explain p{font-size:15px;margin:8px 0}
+footer{border-top:1px solid #ddc595;padding-top:16px}
+@media(max-width:770px){.layout,.stats{grid-template-columns:1fr;gap:9px}nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:5px}nav button{white-space:nowrap}.hero{padding:20px;position:relative}.hero img{position:absolute;right:10px;top:19px;width:60px}.hero h1{font-size:32px}.hero p{font-size:15px}#photo img{max-height:60vh}.tabs{gap:5px}.chart,.explain{padding:13px}.logo{font-size:21px}.test{padding:10px;gap:8px}.test b{font-size:22px}.test span{font-size:14px}header{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">Fox<span>Market</span></div><a href="REPORT_PHASE03.md">Báo cáo kỹ thuật ↗</a></header>
+<div class="hero">
+<div><div class="eyebrow">Đợt 03 · Bản 0.3.0</div><h1>Phố hội ngày Tết</h1>
+<p>Hai chủ sạp trao đổi hàng, đấu giá và hợp tác trong cùng một thương hội. Xem giao diện thật và kết quả kiểm thử trên máy cục bộ.</p></div>
+<img src="../assets/images/town0.webp" alt="">
+</div>
+<section aria-label="Ảnh chụp">
+<div class="line"><h2>Ghé thăm phố hội</h2><div class="tabs"><button id="prev" aria-label="Ảnh trước">←</button><span id="position"></span><button id="next" aria-label="Ảnh sau">→</button></div></div>
+<div class="layout"><nav aria-label="Chọn màn hình"></nav><figure><a id="photo" href="screens/03-pho-hoi.png" target="_blank" rel="noopener"><img alt="Phố hội" id="shot" src="screens/03-pho-hoi.png"></a><figcaption aria-live="polite"><b id="name"></b> · <span id="detail"></span></figcaption></figure></div>
+</section>
+<div class="test"><span><b>215 / 215</b>Vitest</span><span><b>9 / 9</b>Playwright</span><span><b>40</b>Tài khoản thử</span><span><b>5</b>Thương hội thử</span><span><b>4 giờ</b>Trần vắng mặt</span></div>
+<section>
+<div class="line"><h2>Tải hỗn hợp trên máy thử</h2><div class="tabs" id="metrics"></div></div>
+<div class="stats">
+<div class="chart"><b id="chartTitle"></b><div aria-live="polite" id="chart"></div><p class="sub">Số người cùng kết nối ở mỗi lượt. Mỗi người gửi một thao tác sau bước chuẩn bị. Thời gian được tính từ đầu lượt gửi.</p></div>
+<div class="explain"><h3>Đọc kết quả</h3><p>Kết nối theo nhóm 25. Mỗi loại thao tác chiếm 20% gồm nhắn tin, mua, trả giá, đọc chợ và xử lý vắng mặt.</p>
+<p>Ở mức 250, các nhóm gửi cách nhau 100 ms. 250/250 yêu cầu thành công, p95 lên tới <b>13,24 giây</b>. Trong lần dồn yêu cầu trước đó có 9 lỗi kết nối.</p><p>Phép thử đọc riêng của k6 đạt 50/50, p95 là 243 ms. Chưa kiểm chứng tải dài hạn.</p></div>
+</div>
+</section>
+<footer class="line"><a href="MULTIPLAYER.md">Luật giao dịch</a><a href="TESTING.md">Tái lập kiểm thử</a><a href="SECURITY.md">Bảo vệ tài sản</a><a href="../README.md">Chạy trò chơi</a></footer>
+</main>
+<script>
+const shots=[
+['pho-hoi','Phố hội','Màn hình máy tính với lối vào các khu và công cụ quản trị.'],
+['di-dong','Trên điện thoại','Giao diện của chủ sạp ở kích thước 390 × 844.'],
+['cho-phien','Chợ phiên','Lô gạo nếp 82 điểm được ký gửi. Người mua chọn số lượng cần lấy.'],
+['dau-gia','Đấu giá','Giá dẫn đầu được giữ trong ví ký quỹ đến khi có giá mới hoặc kết thúc.'],
+['hop-dong','Hợp đồng','Nhận đơn, kiểm tra điểm tối thiểu và chọn lô để giao.'],
+['thuong-hoi','Thương hội','Hội Đồng Tâm có quỹ, kho, thành viên và nhật ký.'],
+['tin-nhan','Chat trong hội','Hai phiên độc lập nhận cùng lời chúc Tết.'],
+['thuong-hieu','Thương hiệu','Biển hiệu, mẫu bao bì và quyền riêng tư của sạp.'],
+['ban-cho','Bạn chợ','Tìm hàng xóm và ghé thăm cửa hàng.'],
+['qua-tet','Quà Tết','Khu vực gửi thiệp, lì xì và nhận quà.'],
+['bach-khoa','Bách khoa','Xem thông tin nghề, hàng hóa và dấu mốc khám phá.'],
+['hoi-xuan','Hội xuân','Mục tiêu cá nhân và toàn chợ cho từng hoạt động.'],
+['bang-vang','Bảng vàng','Thứ hạng theo thành tích, khoảng thời gian và nghề.'],
+['thong-bao','Thông báo','Thư về giao dịch và hoạt động của các chủ sạp.'],
+['quan-tri','Quản trị phố','Theo dõi xu, hàng hóa, phí và giá tham chiếu.']]
+const byId=id=>document.getElementById(id)
+let current=0
+function show(n){
+current=(n+shots.length)%shots.length
+const [file,title,detail]=shots[current]
+byId('photo').href=byId('shot').src='screens/03-'+file+'.png'
+byId('shot').alt=byId('name').textContent=title
+byId('detail').textContent=detail
+byId('position').textContent=(current+1)+' / '+shots.length
+document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)))
+const active=document.querySelector('nav button[aria-pressed=true]')
+active.parentElement.scrollLeft=active.offsetLeft-active.parentElement.offsetLeft-5
+}
+shots.forEach(([,title],i)=>{
+const b=document.createElement('button')
+b.textContent=title
+b.dataset.num=String(i+1).padStart(2,'0')
+b.onclick=()=>show(i)
+document.querySelector('nav').append(b)
+})
+byId('prev').onclick=()=>show(current-1)
+byId('next').onclick=()=>show(current+1)
+show(0)
+const data=[
+['p95','95% yêu cầu hoàn tất trong','ms',[1553,2710,4644,13240]],
+['p50','Trung vị thời gian đáp ứng','ms',[1063,1675,2924,7678]],
+['CPU','Thời gian CPU của tiến trình Node','ms',[3001,3202,6094,15047]],
+['RAM','Bộ nhớ cao nhất của tiến trình Node','MiB',[208,253,351,414]]]
+function plot(k){
+const [,title,unit,values]=data[k]
+byId('chartTitle').textContent=title
+byId('chart').innerHTML=values.map((v,i)=>'<div class="bar"><span>'+[25,50,100,250][i]+'</span><i><em style="width:'+v*100/Math.max(...values)+'%"></em></i><b>'+v.toLocaleString('vi-VN')+' '+unit+'</b></div>').join('')
+document.querySelectorAll('#metrics button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)))
+}
+data.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>plot(i);byId('metrics').append(b)})
+plot(0)
+</script>
+</body>
+</html>
